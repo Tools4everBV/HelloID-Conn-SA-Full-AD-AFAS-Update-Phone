@@ -34,7 +34,7 @@ Ensure AFAS Profit is configured with:
    - ClientId
    - ClientSecret
 - Loaded AFAS GetConnector:
-   - Tools4ever - HelloID - T4E_HelloID_Users_v2.gcn
+   - Tools4ever - HelloID - T4E_HelloID_Target_Employees.gcn
    - https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-AFAS-Profit-Employees
 - Built-in Profit update connector: KnEmployee
 
@@ -79,12 +79,12 @@ The following user-defined variables are used by the connector.
 
 The following operations are used by the connector.
 
-| Endpoint/Operation                            | Description                                   |
-|-----------------------------------------------|-----------------------------------------------|
-| Active Directory (Get-ADUser)                 | Search and retrieve Active Directory users    |
-| Active Directory (Set-ADUser)                 | Update Active Directory user phone attributes |
-| {AFASBaseUrl}/connectors/T4E_HelloID_Users_v2 | Retrieve AFAS employee information            |
-| {AFASBaseUrl}/connectors/KnEmployee           | Update AFAS employee phone numbers            |
+| Endpoint/Operation                                    | Description                                   |
+|-------------------------------------------------------|-----------------------------------------------|
+| Active Directory (Get-ADUser)                         | Search and retrieve Active Directory users    |
+| Active Directory (Set-ADUser)                         | Update Active Directory user phone attributes |
+| {AFASBaseUrl}/connectors/T4E_HelloID_Target_Employees | Retrieve AFAS employee information            |
+| {AFASBaseUrl}/connectors/KnEmployee                   | Update AFAS employee phone numbers            |
 
 ### API and cmdlet documentation
 
