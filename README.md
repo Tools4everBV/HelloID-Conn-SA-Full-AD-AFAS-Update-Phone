@@ -1,5 +1,8 @@
 # HelloID-Conn-SA-Full-AD-AFAS-Update-Phone
 
+> [!WARNING]
+> Version 3.0.0 contains a different authentication method. The migration runbook can be found here: [issue #3](https://github.com/Tools4everBV/HelloID-Conn-SA-Full-AD-AFAS-Update-Phone/issues/3).
+
 | :information_source: Information                                                                                                                                                                                                                                                                                                                                                          |
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | This repository contains the connector and configuration code only. The implementer is responsible for acquiring the connection details such as username, password, certificate, etc. You might even need to sign a contract or agreement with the supplier before implementing this connector. Please contact the client's application manager to coordinate the connector requirements. |
@@ -34,7 +37,7 @@ Ensure AFAS Profit is configured with:
    - ClientId
    - ClientSecret
 - Loaded AFAS GetConnector:
-   - Tools4ever - HelloID - T4E_HelloID_Users_v2.gcn
+   - Tools4ever - HelloID - T4E_HelloID_Target_Employees.gcn
    - https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-AFAS-Profit-Employees
 - Built-in Profit update connector: KnEmployee
 
@@ -65,8 +68,8 @@ The following user-defined variables are used by the connector.
 
 ### Phone Number Validation
 - Pattern validation: The form includes RegEx pattern validation for mobile and fixed phone numbers. The default patterns are:
-   - Mobile Phone: `^\\+316\\d{8}$` (format: +31612345678)
-   - Business Phone: `^(088-123)+[0-9]{4}$` (format: 088-123xxxx)
+   - Mobile Phone: `^\+316[0-9]{8}$` (format: +31612345678)
+   - Business Phone: `^(0[0-9]{2}-[0-9]{7}|0[0-9]{3}-[0-9]{6})$` (format: 088-1234567 or 0161-123456)
 
    These patterns should be adjusted according to your organization's phone number format requirements.
 
@@ -79,12 +82,12 @@ The following user-defined variables are used by the connector.
 
 The following operations are used by the connector.
 
-| Endpoint/Operation                            | Description                                   |
-|-----------------------------------------------|-----------------------------------------------|
-| Active Directory (Get-ADUser)                 | Search and retrieve Active Directory users    |
-| Active Directory (Set-ADUser)                 | Update Active Directory user phone attributes |
-| {AFASBaseUrl}/connectors/T4E_HelloID_Users_v2 | Retrieve AFAS employee information            |
-| {AFASBaseUrl}/connectors/KnEmployee           | Update AFAS employee phone numbers            |
+| Endpoint/Operation                                    | Description                                   |
+|-------------------------------------------------------|-----------------------------------------------|
+| Active Directory (Get-ADUser)                         | Search and retrieve Active Directory users    |
+| Active Directory (Set-ADUser)                         | Update Active Directory user phone attributes |
+| {AFASBaseUrl}/connectors/T4E_HelloID_Target_Employees | Retrieve AFAS employee information            |
+| {AFASBaseUrl}/connectors/KnEmployee                   | Update AFAS employee phone numbers            |
 
 ### API and cmdlet documentation
 
