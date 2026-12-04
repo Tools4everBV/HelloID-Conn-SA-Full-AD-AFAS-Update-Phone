@@ -65,8 +65,8 @@ The following user-defined variables are used by the connector.
 
 ### Phone Number Validation
 - Pattern validation: The form includes RegEx pattern validation for mobile and fixed phone numbers. The default patterns are:
-   - Mobile Phone: `^\\+316\\d{8}$` (format: +31612345678)
-   - Business Phone: `^(088-123)+[0-9]{4}$` (format: 088-123xxxx)
+   - Mobile Phone: `^\+316[0-9]{8}$` (format: +31612345678)
+   - Business Phone: `^(0[0-9]{2}-[0-9]{7}|0[0-9]{3}-[0-9]{6})$` (format: 088-1234567 or 0161-123456)
 
    These patterns should be adjusted according to your organization's phone number format requirements.
 
